@@ -47,8 +47,8 @@ directives:
             output.
           - Convert maxDepth, maxKeys, and maxArray to nonnegative integers. Floor
             finite fractions. Use defaults for non-finite values.
-          - Limit retained property reads with maxKeys. Use key-only lookahead. The
-            runtime can list every own key.
+          - Limit array positions and properties to maxKeys. Allow own-key listing.
+            Limit stored entries to maxKeys.
           - Keep the truncation marker outside the maxKeys count.
           - Keep truncation markers distinct from redaction markers.
           - Append `[TRUNCATED]` when maxArray omits array items.
@@ -107,9 +107,10 @@ directives:
           - Visit own array indices and enumerable non-index properties. Keep sparse
             holes.
           - Match array index names as decimal property names.
-          - Apply sensitive-key rules to enumerable non-index array properties.
-          - Redact sensitive array properties with markers without reading values or counting them
-            against maxKeys.
+          - Apply sensitive-key rules to retained array indices and enumerable non-index
+            properties.
+          - Redact retained sensitive array properties without reading their values.
+          - Omit array entries after maxKeys and mark the output as truncated.
           - Mark omitted array values or properties with `[TRUNCATED]`.
           - If a retained array read fails, return an empty array.
           - If a retained object read fails, return an empty object.

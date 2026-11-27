@@ -187,7 +187,7 @@ test("shares maxKeys between array items and extra properties", () => {
   expect(result.truncated).toBe(true);
 });
 
-test("retains sensitive markers after the value-read limit is reached", () => {
+test("omits sensitive markers after the key limit is reached", () => {
   const input = [];
   input.token = "secret";
   const output = [];
@@ -201,8 +201,26 @@ test("retains sensitive markers after the value-read limit is reached", () => {
     (value) => value,
   );
 
-  expect(output.token).toBe("[REDACTED]");
-  expect(result.truncated).toBe(false);
+  expect(output.token).toBeUndefined();
+  expect(result.truncated).toBe(true);
+});
+
+test("bounds sensitive property markers by maxKeys", () => {
+  const input = [];
+  for (let index = 0; index < 100; index++) input[`token-${index}`] = "secret";
+  const output = [];
+
+  const result = redactArrayProperties(
+    input,
+    output,
+    normalizePolicy({ keys: Array.from({ length: 100 }, (_, index) => `token-${index}`) }),
+    { ...DEFAULT_LIMITS, maxKeys: 2 },
+    0,
+    (value) => value,
+  );
+
+  expect(Object.keys(output)).toHaveLength(2);
+  expect(result.truncated).toBe(true);
 });
 
 test("marks extra properties omitted by maxKeys", () => {

@@ -18,3 +18,10 @@ test("finds the longest match at each position", () => {
 test("returns no ranges when no non-empty secret matches", () => {
   expect(matchSecretRanges("safe", ["", "absent"])).toEqual([]);
 });
+
+test("matches overlapping secret prefixes in one text scan", () => {
+  const text = `${"a".repeat(1_000)}b`;
+  const secrets = Array.from({ length: 1_000 }, (_, index) => `${"a".repeat(index + 1)}b`);
+
+  expect(matchSecretRanges(text, secrets)).toEqual([[0, text.length]]);
+});

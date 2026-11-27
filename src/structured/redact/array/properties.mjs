@@ -1,6 +1,6 @@
 import isArrayIndexName from "./index-name.mjs";
 
-function redactArrayProperties(value, output, policy, limits, retainedValues, redactChild) {
+function redactArrayProperties(value, output, policy, limits, retainedEntries, redactChild) {
   let truncated = false;
   const properties = [];
   let keys;
@@ -11,7 +11,7 @@ function redactArrayProperties(value, output, policy, limits, retainedValues, re
     return { truncated: true };
   }
 
-  let retained = retainedValues;
+  let retained = retainedEntries;
   for (const key of keys) {
     if (typeof key !== "string" || key === "length" || isArrayIndexName(key, value.length))
       continue;
@@ -24,9 +24,9 @@ function redactArrayProperties(value, output, policy, limits, retainedValues, re
       break;
     }
     if (!descriptor || !descriptor.enumerable) continue;
-    if (!sensitive && retained >= limits.maxKeys) {
+    if (retained >= limits.maxKeys) {
       truncated = true;
-      continue;
+      break;
     }
     let propertyValue;
     if (!sensitive && !("value" in descriptor)) {
@@ -37,7 +37,7 @@ function redactArrayProperties(value, output, policy, limits, retainedValues, re
       if (typeof propertyValue === "function") continue;
     }
     properties.push({ key, propertyValue });
-    if (!sensitive) retained++;
+    retained++;
   }
 
   for (const property of properties) {

@@ -43,13 +43,12 @@ test("marks retained array items omitted by maxKeys", () => {
     redactChild,
   );
 
-  expect(output).toHaveLength(3);
+  expect(output).toHaveLength(2);
   expect(output[0]).toBe("first");
-  expect(Object.hasOwn(output, 1)).toBe(false);
-  expect(output[2]).toBe("[TRUNCATED]");
+  expect(output[1]).toBe("[TRUNCATED]");
 });
 
-test("stops checking later indices after maxKeys and redacts configured indices", () => {
+test("limits retained indices to maxKeys without checking later indices", () => {
   let checked = 0;
   const input = new Proxy(["first", "omitted", "secret"], {
     getOwnPropertyDescriptor(target, key) {
@@ -66,9 +65,22 @@ test("stops checking later indices after maxKeys and redacts configured indices"
   );
 
   expect(output[0]).toBe("first");
-  expect(Object.hasOwn(output, 1)).toBe(false);
-  expect(output[2]).toBe("[REDACTED]");
+  expect(output[1]).toBe("[TRUNCATED]");
+  expect(output[2]).toBeUndefined();
   expect(checked).toBe(0);
+});
+
+test("bounds sensitive index markers by maxKeys", () => {
+  const input = Array.from({ length: 100 }, (_, index) => `value-${index}`);
+  const keys = input.map((_, index) => String(index));
+  const output = redactArray(
+    input,
+    normalizePolicy({ keys }),
+    { ...DEFAULT_LIMITS, maxKeys: 2 },
+    redactChild,
+  );
+
+  expect(output).toEqual(["[REDACTED]", "[REDACTED]", "[TRUNCATED]"]);
 });
 
 test("shares maxKeys between retained indices and extra properties", () => {
@@ -83,9 +95,8 @@ test("shares maxKeys between retained indices and extra properties", () => {
 
   expect(output[0]).toBe("first");
   expect(output[1]).toBe("second");
-  expect(Object.hasOwn(output, 2)).toBe(false);
+  expect(output[2]).toBe("[TRUNCATED]");
   expect(output.label).toBeUndefined();
-  expect(output[3]).toBe("[TRUNCATED]");
 });
 
 test("does not call overridable array methods", () => {
@@ -154,10 +165,9 @@ test("keeps retained indices when key lookahead fails", () => {
     redactChild,
   );
 
-  expect(output).toHaveLength(3);
+  expect(output).toHaveLength(2);
   expect(output[0]).toBe("retained");
-  expect(Object.hasOwn(output, 1)).toBe(false);
-  expect(output[2]).toBe("[TRUNCATED]");
+  expect(output[1]).toBe("[TRUNCATED]");
 });
 
 test("marks array properties truncated when their descriptor cannot be read", () => {
@@ -193,7 +203,7 @@ test("redacts a sensitive property without reading its getter", () => {
   expect(reads).toBe(0);
 });
 
-test("redacts a sensitive getter without reading it when maxKeys is exhausted", () => {
+test("omits a sensitive getter without reading it when maxKeys is exhausted", () => {
   let reads = 0;
   const input = [];
   Object.defineProperty(input, "token", {
@@ -211,12 +221,12 @@ test("redacts a sensitive getter without reading it when maxKeys is exhausted", 
     redactChild,
   );
 
-  expect(output.token).toBe("[REDACTED]");
-  expect(output).toHaveLength(0);
+  expect(output.token).toBeUndefined();
+  expect(output).toEqual(["[TRUNCATED]"]);
   expect(reads).toBe(0);
 });
 
-test("redacts sensitive extra properties after retained indices reach maxKeys", () => {
+test("omits sensitive extra properties after retained indices reach maxKeys", () => {
   const input = ["visible"];
   input.token = "secret";
 
@@ -228,6 +238,6 @@ test("redacts sensitive extra properties after retained indices reach maxKeys", 
   );
 
   expect(output[0]).toBe("visible");
-  expect(output.token).toBe("[REDACTED]");
-  expect(output).toHaveLength(1);
+  expect(output.token).toBeUndefined();
+  expect(output[1]).toBe("[TRUNCATED]");
 });

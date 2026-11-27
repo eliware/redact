@@ -83,7 +83,7 @@ The root value starts at depth zero. A child at a depth greater than `maxDepth` 
 
 The function floors finite fractional limits. It changes negative limits to zero. It uses the default for a non-finite limit.
 
-`maxKeys` limits retained object property reads. A truncation marker adds one output property and does not count against this limit. For arrays, it limits non-sensitive index and non-index property values together. Sensitive array properties return markers without reading values or using this limit.
+`maxKeys` limits retained object property reads. A truncation marker adds one output property and does not count against this limit. For arrays, it limits index positions and non-index properties, with sensitive markers counted too. The function omits entries after this limit and adds a truncation marker. It does not read values for retained sensitive entries.
 
 For Errors, `name`, `message`, and `stack` share the `maxKeys` limit with custom properties. The function reads each field at most once.
 
