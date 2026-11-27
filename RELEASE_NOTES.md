@@ -4,9 +4,15 @@
 
 ### Changed
 
-- Set the package version to 15.2.0.
-- Update `@eliware/test` to 15.2.0 and refresh compatible development dependencies.
-- Align internal modules, tests, and ignore rules with Eliware Test v15.2.
+- Update the package and `@eliware/test` to version 15.2.0 and refresh compatible development dependencies.
+- Align internal modules, tests, and repository rules with Eliware Test v15.2.
+- Limit array index positions and properties with `maxKeys`. Count sensitive markers against this limit.
+- Scan text once for overlapping configured literal secrets.
+
+### Fixed
+
+- Omit array entries after `maxKeys` and add a truncation marker.
+- Prevent many sensitive array entries from creating unbounded output.
 
 ## 15.0.1 — 2026-10-26
 
