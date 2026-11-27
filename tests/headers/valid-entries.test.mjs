@@ -1,4 +1,4 @@
-import { validEntries } from "../../src/headers/valid-entries.mjs";
+import validEntries from "../../src/headers/valid-entries.mjs";
 
 test("accepts empty and valid string entry lists", () => {
   expect(validEntries([])).toBe(true);

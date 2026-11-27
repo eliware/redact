@@ -1,4 +1,4 @@
-export function createReadonlySet(values) {
+function createReadonlySet(values) {
   const set = new Set(values);
   let view;
   view = Object.freeze({
@@ -27,3 +27,5 @@ export function createReadonlySet(values) {
   });
   return view;
 }
+
+export default createReadonlySet;

@@ -1,4 +1,5 @@
-import { inspectEntries, safeEntries } from "../../src/inspection/safe-entries.mjs";
+import safeEntries from "../../src/inspection/safe-entries.mjs";
+import inspectEntries from "../../src/inspection/inspect/entries.mjs";
 
 test("reads enumerable own entries", () => {
   expect(safeEntries({ safe: 1, hidden: undefined })).toEqual([

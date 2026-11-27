@@ -1,6 +1,6 @@
 import { DEFAULT_LIMITS } from "../limits/default-limits.mjs";
 
-export function limitOutput(value, configuredMaxLength) {
+function limitOutput(value, configuredMaxLength) {
   const configured = configuredMaxLength ?? DEFAULT_LIMITS.maxString;
   const maxLength = Number.isFinite(configured)
     ? Math.max(0, Math.floor(configured))
@@ -11,3 +11,5 @@ export function limitOutput(value, configuredMaxLength) {
   if (maxLength < marker.length) return maxLength === 0 ? "" : "…";
   return `${value.slice(0, maxLength - marker.length)}${marker}`;
 }
+
+export default limitOutput;

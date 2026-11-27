@@ -1,4 +1,4 @@
-import { createPolicy } from "../../../src/policy/create/policy.mjs";
+import createPolicy from "../../../src/policy/create/policy.mjs";
 
 test("creates a normalized immutable policy", () => {
   const policy = createPolicy({ keys: ["Token"] });

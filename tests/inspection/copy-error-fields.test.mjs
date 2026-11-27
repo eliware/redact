@@ -1,4 +1,4 @@
-import { copyErrorFields } from "../../src/inspection/copy-error-fields.mjs";
+import copyErrorFields from "../../src/inspection/copy-error-fields.mjs";
 
 test("copies standard and custom Error fields through the value mapper", () => {
   const error = Object.assign(new Error("failed"), { detail: "visible" });

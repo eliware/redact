@@ -1,4 +1,4 @@
-import { redactValue } from "../../../src/structured/redact/value.mjs";
+import redactValue from "../../../src/structured/redact/value.mjs";
 
 test("redacts nested sensitive values without mutating input", () => {
   const input = { token: "secret", nested: { Password: "pass", ok: 1 }, list: [{ apiKey: "key" }] };

@@ -1,6 +1,6 @@
-import { normalizePolicy } from "../../../src/policy/normalize-policy.mjs";
-import { redactError } from "../../../src/structured/redact/error.mjs";
-import { redactValue } from "../../../src/structured/redact/value.mjs";
+import normalizePolicy from "../../../src/policy/normalize-policy.mjs";
+import redactError from "../../../src/structured/redact/error.mjs";
+import redactValue from "../../../src/structured/redact/value.mjs";
 
 test("copies error fields and redacts sensitive custom properties", () => {
   const error = Object.assign(new Error("failed"), {

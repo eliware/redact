@@ -1,7 +1,9 @@
-import { normalizePolicy } from "../normalize-policy.mjs";
-import { createReadonlySet } from "./readonly-set.mjs";
+import normalizePolicy from "../normalize-policy.mjs";
+import createReadonlySet from "./readonly-set.mjs";
 
-export function createPolicy(options = {}) {
+function createPolicy(options = {}) {
   const policy = normalizePolicy(options);
   return Object.freeze({ ...policy, keys: createReadonlySet(policy.keys) });
 }
+
+export default createPolicy;

@@ -1,5 +1,5 @@
 import { DEFAULT_LIMITS } from "../../src/limits/default-limits.mjs";
-import { normalizeTraversalLimits } from "../../src/limits/normalize-traversal-limits.mjs";
+import normalizeTraversalLimits from "../../src/limits/normalize-traversal-limits.mjs";
 
 test("uses finite nonnegative integer traversal limits", () => {
   expect(normalizeTraversalLimits({ maxDepth: 2.9, maxKeys: 1.9, maxArray: 3.9 })).toMatchObject({

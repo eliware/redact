@@ -1,4 +1,4 @@
-import { redactHeaders } from "../../src/headers/redact-headers.mjs";
+import redactHeaders from "../../src/headers/redact-headers.mjs";
 
 test("redacts sensitive headers and preserves safe headers", () => {
   expect(redactHeaders({ Authorization: "Bearer secret", Accept: "application/json" })).toEqual({

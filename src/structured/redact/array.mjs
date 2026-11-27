@@ -1,7 +1,7 @@
-import { redactArrayProperties } from "./array/properties.mjs";
-import { isArrayIndexName } from "./array/index-name.mjs";
+import redactArrayProperties from "./array/properties.mjs";
+import isArrayIndexName from "./array/index-name.mjs";
 
-export function redactArray(value, policy, limits, redactChild) {
+function redactArray(value, policy, limits, redactChild) {
   try {
     const length = value.length;
     const retained = Math.min(length, limits.maxArray);
@@ -58,3 +58,5 @@ function redactRemainingSensitiveIndices(value, output, policy, start, end) {
   }
   return truncated;
 }
+
+export default redactArray;

@@ -1,6 +1,6 @@
 import { DEFAULT_LIMITS } from "./default-limits.mjs";
 
-export function normalizeTraversalLimits(options = {}) {
+function normalizeTraversalLimits(options = {}) {
   const limits = { ...DEFAULT_LIMITS, ...options };
   for (const name of ["maxDepth", "maxKeys", "maxArray"]) {
     const value = options[name];
@@ -8,3 +8,5 @@ export function normalizeTraversalLimits(options = {}) {
   }
   return limits;
 }
+
+export default normalizeTraversalLimits;

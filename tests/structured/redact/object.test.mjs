@@ -1,5 +1,5 @@
-import { redactObject } from "../../../src/structured/redact/object.mjs";
-import { normalizePolicy } from "../../../src/policy/normalize-policy.mjs";
+import redactObject from "../../../src/structured/redact/object.mjs";
+import normalizePolicy from "../../../src/policy/normalize-policy.mjs";
 import { DEFAULT_LIMITS } from "../../../src/limits/default-limits.mjs";
 
 test("redacts sensitive object properties", () => {

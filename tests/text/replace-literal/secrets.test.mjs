@@ -1,4 +1,4 @@
-import { replaceLiteralSecrets } from "../../../src/text/replace-literal/secrets.mjs";
+import replaceLiteralSecrets from "../../../src/text/replace-literal/secrets.mjs";
 
 test("replaces overlapping configured secrets as one covered span", () => {
   expect(replaceLiteralSecrets("abcde", ["abc", "bcde"])).toBe("[REDACTED]");

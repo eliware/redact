@@ -1,4 +1,4 @@
-export function serializePrimitive(value, maxString) {
+function serializePrimitive(value, maxString) {
   if (value === null) return null;
   if (value === undefined) return "[Undefined]";
   if (typeof value === "string") return boundRepresentation(value, maxString);
@@ -17,3 +17,5 @@ function boundRepresentation(value, maxString) {
   if (maxString < marker.length) return "…";
   return `${value.slice(0, maxString - marker.length)}${marker}`;
 }
+
+export default serializePrimitive;

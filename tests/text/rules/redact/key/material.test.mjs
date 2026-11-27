@@ -1,4 +1,4 @@
-import { redactKeyMaterial } from "../../../../../src/text/rules/redact/key/material.mjs";
+import redactKeyMaterial from "../../../../../src/text/rules/redact/key/material.mjs";
 
 test("redacts complete key material blocks", () => {
   expect(redactKeyMaterial("-----BEGIN PRIVATE KEY-----\nsecret\n-----END PRIVATE KEY-----")).toBe(

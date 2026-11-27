@@ -1,4 +1,4 @@
-import { matchSecretRanges } from "../../../src/text/replace-literal/matches.mjs";
+import matchSecretRanges from "../../../src/text/replace-literal/matches.mjs";
 
 test("merges overlapping secret ranges", () => {
   expect(matchSecretRanges("abcde", ["abc", "bcde"])).toEqual([[0, 5]]);

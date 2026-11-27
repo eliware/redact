@@ -1,11 +1,11 @@
-import { applyConfiguredTextRedactions } from "./apply/configured-text-redactions.mjs";
-import { normalizePolicy } from "../policy/normalize-policy.mjs";
-import { redactAuthorization } from "./rules/redact/authorization.mjs";
-import { redactJwt } from "./rules/redact/jwt.mjs";
-import { redactKeyMaterial } from "./rules/redact/key/material.mjs";
-import { redactKeyValues } from "./rules/redact/key/values.mjs";
-import { redactProviderToken } from "./rules/redact/provider-token.mjs";
-import { limitOutput } from "./limit-output.mjs";
+import applyConfiguredTextRedactions from "./apply/configured-text-redactions.mjs";
+import normalizePolicy from "../policy/normalize-policy.mjs";
+import redactAuthorization from "./rules/redact/authorization.mjs";
+import redactJwt from "./rules/redact/jwt.mjs";
+import redactKeyMaterial from "./rules/redact/key/material.mjs";
+import redactKeyValues from "./rules/redact/key/values.mjs";
+import redactProviderToken from "./rules/redact/provider-token.mjs";
+import limitOutput from "./limit-output.mjs";
 import { DEFAULT_LIMITS } from "../limits/default-limits.mjs";
 
 const builtInRules = [
@@ -29,7 +29,7 @@ function redactJwtAtBoundary(value, boundary) {
   return { output, redacted };
 }
 
-export function redactText(value, options = {}) {
+function redactText(value, options = {}) {
   const policy = normalizePolicy(options);
   const input = String(value ?? "");
   const configuredLength = options.maxOutputLength ?? DEFAULT_LIMITS.maxString;
@@ -63,3 +63,5 @@ export function redactText(value, options = {}) {
   }
   return limitOutput(inputTruncated ? `${output}[TRUNCATED]` : output, options.maxOutputLength);
 }
+
+export default redactText;

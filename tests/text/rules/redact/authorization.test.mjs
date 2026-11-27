@@ -1,4 +1,4 @@
-import { redactAuthorization } from "../../../../src/text/rules/redact/authorization.mjs";
+import redactAuthorization from "../../../../src/text/rules/redact/authorization.mjs";
 
 test("redacts authorization header and bearer values", () => {
   expect(redactAuthorization("Authorization: Bearer example-token")).toBe(

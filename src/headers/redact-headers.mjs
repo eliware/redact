@@ -1,8 +1,8 @@
-import { redactValue } from "../structured/redact/value.mjs";
-import { inspectHeaderInput } from "./inspect-header-input.mjs";
-import { validEntries } from "./valid-entries.mjs";
+import redactValue from "../structured/redact/value.mjs";
+import inspectHeaderInput from "./inspect-header-input.mjs";
+import validEntries from "./valid-entries.mjs";
 
-export function redactHeaders(headers, options = {}) {
+function redactHeaders(headers, options = {}) {
   const input = inspectHeaderInput(headers);
   if (input.type === "object") return redactValue(input.value, options);
   if (input.failed || !validEntries(input.entries)) return [];
@@ -21,3 +21,5 @@ export function redactHeaders(headers, options = {}) {
     return [];
   }
 }
+
+export default redactHeaders;

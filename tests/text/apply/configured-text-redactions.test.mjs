@@ -1,5 +1,5 @@
-import { applyConfiguredTextRedactions } from "../../../src/text/apply/configured-text-redactions.mjs";
-import { normalizePolicy } from "../../../src/policy/normalize-policy.mjs";
+import applyConfiguredTextRedactions from "../../../src/text/apply/configured-text-redactions.mjs";
+import normalizePolicy from "../../../src/policy/normalize-policy.mjs";
 
 test("applies configured keys and secrets before limiting output", () => {
   const options = {

@@ -1,4 +1,4 @@
-export function matchSecretRanges(text, secrets) {
+function matchSecretRanges(text, secrets) {
   const trie = createSecretTrie(secrets);
   if (trie.children.size === 0) return [];
 
@@ -45,3 +45,5 @@ function findSecretEnd(text, start, trie) {
   }
   return end;
 }
+
+export default matchSecretRanges;

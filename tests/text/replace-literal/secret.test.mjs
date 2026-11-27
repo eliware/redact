@@ -1,4 +1,4 @@
-import { replaceLiteralSecret } from "../../../src/text/replace-literal/secret.mjs";
+import replaceLiteralSecret from "../../../src/text/replace-literal/secret.mjs";
 
 test("replaces literal secrets", () => {
   expect(replaceLiteralSecret("abc abc", "abc")).toBe("[REDACTED] [REDACTED]");

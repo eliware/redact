@@ -1,4 +1,4 @@
-import { redactJwt } from "../../../../../src/text/rules/redact/jwt.mjs";
+import redactJwt from "../../../../../src/text/rules/redact/jwt.mjs";
 
 test("redacts JWT shaped values", () => {
   expect(redactJwt("jwt=eyJhbGci.eyJzdWIg.ZXhhbXBsZQ")).toBe("jwt=[REDACTED]");

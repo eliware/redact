@@ -1,5 +1,13 @@
 # Release Notes
 
+## 15.2.0 — 2026-11-27
+
+### Changed
+
+- Set the package version to 15.2.0.
+- Update `@eliware/test` to 15.2.0 and refresh compatible development dependencies.
+- Align internal modules, tests, and ignore rules with Eliware Test v15.2.
+
 ## 15.0.1 — 2026-10-26
 
 ### Changed

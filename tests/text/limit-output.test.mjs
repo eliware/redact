@@ -1,4 +1,4 @@
-import { limitOutput } from "../../src/text/limit-output.mjs";
+import limitOutput from "../../src/text/limit-output.mjs";
 
 test("reserves output space for the truncation marker", () => {
   expect(limitOutput("x".repeat(30), 15)).toBe("xxxx[TRUNCATED]");

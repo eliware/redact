@@ -1,5 +1,5 @@
-import { redactArray } from "../../../src/structured/redact/array.mjs";
-import { normalizePolicy } from "../../../src/policy/normalize-policy.mjs";
+import redactArray from "../../../src/structured/redact/array.mjs";
+import normalizePolicy from "../../../src/policy/normalize-policy.mjs";
 import { DEFAULT_LIMITS } from "../../../src/limits/default-limits.mjs";
 
 const redactChild = (value) => value;

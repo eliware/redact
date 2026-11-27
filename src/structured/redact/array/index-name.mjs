@@ -1,4 +1,4 @@
-export function isArrayIndexName(key, length) {
+function isArrayIndexName(key, length) {
   const index = Number(key);
   return (
     Number.isInteger(index) &&
@@ -8,3 +8,5 @@ export function isArrayIndexName(key, length) {
     String(index) === key
   );
 }
+
+export default isArrayIndexName;

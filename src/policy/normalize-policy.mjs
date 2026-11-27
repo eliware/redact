@@ -1,6 +1,6 @@
 import { defaultPolicy } from "./default/policy.mjs";
 
-export function normalizePolicy(options = {}) {
+function normalizePolicy(options = {}) {
   const keys = options.keys ?? options.redactKeys ?? defaultPolicy.keys;
   const normalizedKeys = new Set();
   for (const key of keys) {
@@ -17,3 +17,5 @@ export function normalizePolicy(options = {}) {
     marker: options.marker ?? defaultPolicy.marker,
   };
 }
+
+export default normalizePolicy;

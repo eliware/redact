@@ -1,6 +1,6 @@
-import { normalizePolicy } from "../../../src/policy/normalize-policy.mjs";
+import normalizePolicy from "../../../src/policy/normalize-policy.mjs";
 import { DEFAULT_LIMITS } from "../../../src/limits/default-limits.mjs";
-import { serializeError } from "../../../src/serialization/serialize/error.mjs";
+import serializeError from "../../../src/serialization/serialize/error.mjs";
 
 test("serializes error fields and redacts sensitive properties", () => {
   const error = Object.assign(new Error("failed"), {

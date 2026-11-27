@@ -1,4 +1,4 @@
-import { inspectHeaderInput } from "../../src/headers/inspect-header-input.mjs";
+import inspectHeaderInput from "../../src/headers/inspect-header-input.mjs";
 
 test("classifies Headers-like iterables and captures their entries", () => {
   expect(inspectHeaderInput(new Headers({ accept: "json" }))).toEqual({

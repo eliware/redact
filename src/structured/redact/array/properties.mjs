@@ -1,6 +1,6 @@
-import { isArrayIndexName } from "./index-name.mjs";
+import isArrayIndexName from "./index-name.mjs";
 
-export function redactArrayProperties(value, output, policy, limits, retainedValues, redactChild) {
+function redactArrayProperties(value, output, policy, limits, retainedValues, redactChild) {
   let truncated = false;
   const properties = [];
   let keys;
@@ -54,3 +54,5 @@ export function redactArrayProperties(value, output, policy, limits, retainedVal
 
   return { truncated };
 }
+
+export default redactArrayProperties;

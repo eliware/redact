@@ -1,4 +1,4 @@
-export function inspectHeaderInput(headers) {
+function inspectHeaderInput(headers) {
   let isArray = false;
   try {
     isArray = Array.isArray(headers);
@@ -13,3 +13,5 @@ export function inspectHeaderInput(headers) {
     return { type: "entries", entries: [], failed: true };
   }
 }
+
+export default inspectHeaderInput;

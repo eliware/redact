@@ -1,4 +1,4 @@
-import { isArrayIndexName } from "../../../../src/structured/redact/array/index-name.mjs";
+import isArrayIndexName from "../../../../src/structured/redact/array/index-name.mjs";
 
 test.each([
   ["0", 1, true],

@@ -1,4 +1,4 @@
-import { inspectErrorFields } from "../../src/inspection/inspect-error-fields.mjs";
+import inspectErrorFields from "../../../src/inspection/inspect/error-fields.mjs";
 
 test("reads non-enumerable standard fields and omits an empty stack", () => {
   const error = new Error("failed");

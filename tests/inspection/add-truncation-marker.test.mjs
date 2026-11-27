@@ -1,4 +1,4 @@
-import { addTruncationMarker } from "../../src/inspection/add-truncation-marker.mjs";
+import addTruncationMarker from "../../src/inspection/add-truncation-marker.mjs";
 
 test("adds the default truncation marker when its key is available", () => {
   const output = {};

@@ -1,4 +1,4 @@
-import { redactText } from "../../src/text/redact-text.mjs";
+import redactText from "../../src/text/redact-text.mjs";
 
 test("coordinates built-in rules in an order that hides key material first", () => {
   expect(redactText("-----BEGIN PRIVATE KEY-----\ntoken=secret\n-----END PRIVATE KEY-----")).toBe(

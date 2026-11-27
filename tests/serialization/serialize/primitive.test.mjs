@@ -1,4 +1,4 @@
-import { serializePrimitive } from "../../../src/serialization/serialize/primitive.mjs";
+import serializePrimitive from "../../../src/serialization/serialize/primitive.mjs";
 
 test("represents primitive values for safe serialization", () => {
   expect(serializePrimitive(null, 10)).toBeNull();

@@ -1,7 +1,5 @@
-import {
-  redactConfiguredKeyValues,
-  redactKeyValues,
-} from "../../../../../src/text/rules/redact/key/values.mjs";
+import redactKeyValues from "../../../../../src/text/rules/redact/key/values.mjs";
+import redactConfiguredKeyValues from "../../../../../src/text/rules/redact/key/configured-values.mjs";
 
 test("redacts sensitive named assignments and query values", () => {
   expect(redactKeyValues("token=secret ?api_key=key")).toBe("token=[REDACTED] ?api_key=[REDACTED]");

@@ -1,6 +1,6 @@
-import { copyErrorFields } from "../../inspection/copy-error-fields.mjs";
+import copyErrorFields from "../../inspection/copy-error-fields.mjs";
 
-export function redactError(error, policy, redactChild, maxKeys = Infinity) {
+function redactError(error, policy, redactChild, maxKeys = Infinity) {
   try {
     return copyErrorFields(error, maxKeys, (key, value) =>
       policy.keys.has(key.toLowerCase()) ? policy.marker : redactChild(value),
@@ -9,3 +9,5 @@ export function redactError(error, policy, redactChild, maxKeys = Infinity) {
     return {};
   }
 }
+
+export default redactError;

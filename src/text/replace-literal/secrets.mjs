@@ -1,6 +1,6 @@
-import { matchSecretRanges } from "./matches.mjs";
+import matchSecretRanges from "./matches.mjs";
 
-export function replaceLiteralSecrets(value, secrets, marker = "[REDACTED]") {
+function replaceLiteralSecrets(value, secrets, marker = "[REDACTED]") {
   const text = String(value ?? "");
   const secretValues = typeof secrets === "string" ? [secrets] : [...(secrets ?? [])];
   const ranges = matchSecretRanges(text, secretValues.map(String).filter(Boolean));
@@ -14,3 +14,5 @@ export function replaceLiteralSecrets(value, secrets, marker = "[REDACTED]") {
   }
   return output + text.slice(cursor);
 }
+
+export default replaceLiteralSecrets;

@@ -1,4 +1,4 @@
-import { createReadonlySet } from "../../../src/policy/create/readonly-set.mjs";
+import createReadonlySet from "../../../src/policy/create/readonly-set.mjs";
 
 test("provides the ReadonlySet interface without mutation methods", () => {
   const values = createReadonlySet(["a", "b"]);

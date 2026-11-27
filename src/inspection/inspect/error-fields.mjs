@@ -1,4 +1,4 @@
-export function inspectErrorFields(error, entries, keys, maxKeys = Infinity) {
+function inspectErrorFields(error, entries, keys, maxKeys = Infinity) {
   const values = new Map(entries);
   const enumerableKeys = new Set(keys);
   const fields = [];
@@ -27,3 +27,5 @@ export function inspectErrorFields(error, entries, keys, maxKeys = Infinity) {
 
   return { fields, truncated };
 }
+
+export default inspectErrorFields;

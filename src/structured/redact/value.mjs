@@ -1,10 +1,10 @@
-import { normalizePolicy } from "../../policy/normalize-policy.mjs";
-import { redactError } from "./error.mjs";
-import { redactArray } from "./array.mjs";
-import { redactObject } from "./object.mjs";
-import { normalizeTraversalLimits } from "../../limits/normalize-traversal-limits.mjs";
+import normalizePolicy from "../../policy/normalize-policy.mjs";
+import redactError from "./error.mjs";
+import redactArray from "./array.mjs";
+import redactObject from "./object.mjs";
+import normalizeTraversalLimits from "../../limits/normalize-traversal-limits.mjs";
 
-export function redactValue(value, options = {}) {
+function redactValue(value, options = {}) {
   const policy = normalizePolicy(options);
   const limits = normalizeTraversalLimits(options);
   return redact(value, policy, limits, new WeakMap(), 0);
@@ -49,3 +49,5 @@ function redact(value, policy, limits, seen, depth) {
     seen.delete(value);
   }
 }
+
+export default redactValue;

@@ -1,7 +1,7 @@
-import { addTruncationMarker } from "../../inspection/add-truncation-marker.mjs";
-import { inspectEntries } from "../../inspection/safe-entries.mjs";
+import addTruncationMarker from "../../inspection/add-truncation-marker.mjs";
+import inspectEntries from "../../inspection/inspect/entries.mjs";
 
-export function redactObject(value, policy, limits, redactChild) {
+function redactObject(value, policy, limits, redactChild) {
   const output = {};
   const inspected = inspectEntries(value, limits.maxKeys);
   if (inspected.failed) return {};
@@ -19,3 +19,5 @@ export function redactObject(value, policy, limits, redactChild) {
   if (inspected.truncated) addTruncationMarker(output);
   return output;
 }
+
+export default redactObject;

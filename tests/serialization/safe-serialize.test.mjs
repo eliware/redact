@@ -1,4 +1,4 @@
-import { safeSerialize } from "../../src/serialization/safe-serialize.mjs";
+import safeSerialize from "../../src/serialization/safe-serialize.mjs";
 
 test("serializes primitives and redacts nested keys", () => {
   expect(safeSerialize({ token: "secret", nested: { id: 2 }, big: 2n })).toEqual({

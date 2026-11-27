@@ -1,4 +1,4 @@
-export function validEntries(entries) {
+function validEntries(entries) {
   try {
     return entries.every(
       (entry) =>
@@ -11,3 +11,5 @@ export function validEntries(entries) {
     return false;
   }
 }
+
+export default validEntries;

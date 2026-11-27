@@ -1,5 +1,5 @@
 import { defaultPolicy } from "../../../src/policy/default/policy.mjs";
-import { redactValue } from "../../../src/structured/redact/value.mjs";
+import redactValue from "../../../src/structured/redact/value.mjs";
 
 test("provides the default marker and key policy", () => {
   expect(defaultPolicy.marker).toBe("[REDACTED]");

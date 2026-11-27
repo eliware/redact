@@ -1,4 +1,4 @@
-export function addTruncationMarker(output) {
+function addTruncationMarker(output) {
   let key = "__truncated";
   let suffix = 0;
   while (Object.hasOwn(output, key)) key = `__truncated_${++suffix}`;
@@ -9,3 +9,5 @@ export function addTruncationMarker(output) {
     writable: true,
   });
 }
+
+export default addTruncationMarker;
